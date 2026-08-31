@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protein Studio — Сахаяна</title>
+<style>
+:root{--g:#4e9962;--g2:#e4f1e5;--ink:#193226;--muted:#6e7b73;--bg:#f7f5ee;--line:#e4e9e4;--peach:#f3ddd5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#faf8f2,#edf5ee);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:680px;margin:auto;padding:14px 15px 110px}
+.hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(145deg,#fff,#eaf4eb);padding:28px 22px 24px;text-align:center;box-shadow:0 18px 55px #1d412216}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#f3ddd5;left:-90px;bottom:-100px}.hero>*{position:relative;z-index:1}.logo{width:80px;height:80px;border-radius:27px;background:#e2f0e3;display:grid;place-items:center;margin:auto auto 13px;font-size:37px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--g);font-weight:850}.hero h1{font-size:31px;line-height:1.05;letter-spacing:-1px;margin:8px 0}.hero p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 auto 19px;max-width:490px}
+.btn{display:flex;width:100%;min-height:54px;border:0;border-radius:17px;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:15px;cursor:pointer}.primary{background:var(--g);color:#fff}.light{background:#fff;color:var(--ink);border:1px solid var(--line)}.peach{background:var(--peach);color:#5b3934}
+.section{padding:28px 2px 0}.section h2{font-size:22px;margin:0 0 8px}.note{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.path{background:#fff;border:1px solid var(--line);border-radius:25px;padding:18px}.question{font-size:18px;font-weight:850;margin-bottom:12px}.choices{display:grid;gap:9px}.choice{padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fbfcfa;cursor:pointer;font-weight:650;font-size:13px}.choice:hover{border-color:var(--g);background:#f1f7f2}.choice small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.filters button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 13px;font-weight:750;color:#526057}.filters button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:11px}.product{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 8px 25px #28482a0b}.photo{height:180px;border-radius:17px;background:#f4f6f2;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.product h3{font-size:14px;line-height:1.25;margin:10px 3px 5px}.product p{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0 3px 9px}.stock{font-size:10px;background:var(--g2);color:#397a4a;border-radius:10px;padding:5px 7px;font-weight:800;display:inline-block}.add{width:100%;height:42px;border:0;border-radius:13px;background:#eef5ef;color:var(--g);font-weight:850;cursor:pointer;margin-top:8px}.add.added{background:var(--g);color:#fff}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ba-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px}.ba-card img{width:100%;height:180px;object-fit:cover;border-radius:17px}.ba-card h3{font-size:14px;margin:9px 3px 3px}.ba-card p{font-size:11px;color:var(--muted);margin:0 3px}.ba-group{background:#fff;border:1px solid var(--line);border-radius:25px;padding:13px;margin-bottom:12px}.ba-title{font-weight:850;margin:2px 3px 10px}
+.address{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}.icon{width:43px;height:43px;border-radius:14px;background:var(--g2);display:grid;place-items:center;flex:none}
+.cartbar{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);width:min(650px,calc(100% - 28px));background:#193226;color:#fff;border-radius:20px;padding:10px 12px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 35px #0003}.cartbar .count{font-size:12px;opacity:.8}.cartbar button{border:0;background:#fff;color:#193226;border-radius:13px;padding:11px 14px;font-weight:850}
+.drawer{position:fixed;z-index:10;inset:0;background:#0007;display:none;align-items:flex-end}.drawer.open{display:flex}.sheet{width:100%;max-width:680px;margin:auto;background:#fff;border-radius:28px 28px 0 0;max-height:92vh;overflow:auto;padding:20px 17px 28px}.sheettop{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eef3ee;width:38px;height:38px;border-radius:12px;font-size:20px}.cartitem{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.thumb{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#f3f5f2}.thumb img{width:100%;height:100%;object-fit:contain}.qty{display:flex;align-items:center;gap:7px}.qty button{width:28px;height:28px;border:0;border-radius:9px;background:#edf4ee;font-weight:900}.form{background:#f7f9f6;border-radius:21px;padding:14px;margin-top:15px}label{display:block;font-size:12px;font-weight:800;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #dfe6df;border-radius:13px;background:#fff;padding:12px;font:inherit;outline:none}textarea{min-height:70px}.footer{text-align:center;font-size:11px;color:#89928b;padding:27px 0}
+@media(max-width:430px){.hero h1{font-size:28px}.photo,.ba-card img{height:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="logo">🌿</div><div class="eyebrow">PROTEIN STUDIO</div>
+<h1>Начни с себя 💚</h1>
+<p>Ответь на несколько коротких вопросов — и мы подберём удобный формат: клуб, онлайн-консультацию или продукты.</p>
+<a class="btn primary" href="#questions">✨ Подобрать вариант для меня</a>
+<a class="btn light" style="margin-top:10px" href="#shop">🛍 Я уже знаю, что хочу купить</a>
+</section>
+
+<section class="section" id="questions">
+<h2>Давай сначала познакомимся</h2>
+<p class="note">Это займёт примерно минуту.</p>
+<div class="path">
+<div class="question">Вы уже знакомы с Herbalife?</div>
+<div class="choices">
+<div class="choice" onclick="known('yes')">🌿 Да, уже пользуюсь продуктами</div>
+<div class="choice" onclick="known('consultant')">💚 Да, у меня уже есть консультант</div>
+<div class="choice" onclick="known('was')">🤍 Пробовал(а), но сейчас консультанта нет</div>
+<div class="choice" onclick="known('new')">✨ Нет, хочу познакомиться</div>
+</div>
+<div id="flow" style="display:none;margin-top:16px"></div>
+</div>
+</section>
+
+<section class="section" id="results">
+<h2>Истории наших гостей</h2>
+<p class="note">Здесь будут реальные фотографии «до и после» — только с согласия людей на публикацию.</p>
+<div class="ba">
+<div class="ba-card"><img src="before1.jpg" alt="Фото до 1"><h3>До · 1</h3><p>Твоё фото</p></div>
+<div class="ba-card"><img src="after1.jpg" alt="Фото после 1"><h3>После · 1</h3><p>Твоё фото</p></div>
+</div>
+<div class="ba">
+<div class="ba-card"><img src="before2.jpg" alt="Фото до 2"><h3>До · 2</h3><p>Твоё фото</p></div>
+<div class="ba-card"><img src="after2.jpg" alt="Фото после 2"><h3>После · 2</h3><p>Твоё фото</p></div>
+</div>
+<div class="ba">
+<div class="ba-card"><img src="before3.jpg" alt="Фото до 3"><h3>До · 3</h3><p>Твоё фото</p></div>
+<div class="ba-card"><img src="after3.jpg" alt="Фото после 3"><h3>После · 3</h3><p>Твоё фото</p></div>
+</div>
+</section>
+
+<section class="section" id="shop">
+<h2>Онлайн-магазин 🛍</h2>
+<p class="note">Реальные фотографии продуктов. Наличие и стоимость подтверждаются перед выдачей заказа.</p>
+<div class="filters" id="filters"></div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="section">
+<h2>Приглашаю в Protein Studio</h2>
+<div class="address"><div class="icon">📍</div><div><b>Protein Studio</b><div style="font-size:13px;color:var(--muted);margin-top:3px">Ойунского, 8Г</div></div></div>
+<a class="btn peach" style="margin-top:10px" href="https://wa.me/79142609616?text=Здравствуйте!%20Хочу%20узнать%20про%20Protein%20Studio." target="_blank">🏡 Хочу в клуб</a>
+<a class="btn light" style="margin-top:10px" href="https://wa.me/79142609616?text=Здравствуйте!%20Хочу%20онлайн-консультацию." target="_blank">📱 Хочу онлайн-консультацию</a>
+</section>
+<div class="footer">PROTEIN STUDIO · +7 914 260-96-16</div>
+</div>
+
+<div class="cartbar" id="cartbar"><div><div class="count" id="count"></div><b>Корзина</b></div><button onclick="openCart()">🛒 Оформить заказ</button></div>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="sheet">
+<div class="sheettop"><h2 style="margin:0">Твоя корзина</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartitems"></div>
+<div class="form" id="orderform">
+<label>Имя</label><input id="name" placeholder="Как к тебе обращаться?">
+<label>Телефон</label><input id="phone" placeholder="+7 ___ ___-__-__">
+<label>Получение заказа</label><select id="delivery"><option>Protein Studio — Ойунского, 8Г</option><option>Доставка — обсудим в WhatsApp</option></select>
+<label>Комментарий</label><textarea id="comment" placeholder="Вкус, удобное время и т.п."></textarea>
+<p id="summary" style="font-size:13px;line-height:1.5"></p>
+<button class="btn primary" onclick="sendOrder()">📲 Отправить заказ в WhatsApp</button>
+</div>
+</div></div>
+
+<script>
+const products=[{"id": "formula1", "name": "Протеиновый коктейль Формула 1", "cat": "Питание", "desc": "Удобный вариант сбалансированного приёма пищи.", "img": "formula1.jpg"}, {"id": "tea", "name": "Травяной напиток", "cat": "Напитки", "desc": "Чайный напиток для ежедневного рациона.", "img": "tea.jpg"}, {"id": "formula3", "name": "Формула 3 — персональный протеин", "cat": "Белок", "desc": "Белковое дополнение к рациону.", "img": "formula3.jpg"}, {"id": "soup", "name": "Формула 1 — крем-суп", "cat": "Питание", "desc": "Горячий вариант питания на основе Формулы 1.", "img": "soup.jpg"}, {"id": "greenmax", "name": "Грин Макс Select", "cat": "Добавки", "desc": "Зелёный комплекс с растительными компонентами.", "img": "greenmax.jpg"}, {"id": "cell", "name": "Клеточный Активатор", "cat": "Добавки", "desc": "Продукт с L-карнитином и растительными компонентами.", "img": "cell.jpg"}, {"id": "schizandra", "name": "Шизандра Эдванс", "cat": "Добавки", "desc": "Продукт с экстрактом китайского лимонника.", "img": "schizandra.jpg"}, {"id": "immune", "name": "Иммьюн Бустер", "cat": "Добавки", "desc": "Комплекс для дополнения рациона.", "img": "immune.jpg"}, {"id": "herbalifeline", "name": "Гербалайфлайн Макс", "cat": "Омега", "desc": "Продукт с омега-3 жирными кислотами.", "img": "herbalifeline.jpg"}, {"id": "collagen", "name": "Collagen Beauty Complex", "cat": "Красота", "desc": "Нутрикосметика с коллагеновыми пептидами.", "img": "collagen.jpg"}, {"id": "microbiome", "name": "Микробиотик Макс", "cat": "Добавки", "desc": "Комплекс с пробиотиками и пребиотическим компонентом.", "img": "microbiome.jpg"}, {"id": "h24", "name": "Herbalife24 — восстановление", "cat": "Спорт", "desc": "Белково-углеводный вариант для активного образа жизни.", "img": "h24.jpg"}, {"id": "liftoff", "name": "Liftoff", "cat": "Энергия", "desc": "Шипучий напиток для активного дня.", "img": "liftoff.jpg"}, {"id": "nrg", "name": "Чай N-R-G", "cat": "Энергия", "desc": "Чайный напиток для активного дня.", "img": "nrg.jpg"}, {"id": "turbo", "name": "Турбо напиток", "cat": "Питание", "desc": "Напиток для удобного перекуса.", "img": "turbo.jpg"}];
+let cart={};
+const cats=["Все",...new Set(products.map(p=>p.cat))];
+function renderFilters(active="Все"){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===active?'active':''}" onclick="render('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')}
+function render(cat="Все"){renderFilters(cat);const list=cat==="Все"?products:products.filter(p=>p.cat===cat);document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}"></div><h3>${p.name}</h3><p>${p.desc}</p><span class="stock">Уточнить наличие</span><button class="add ${cart[p.id]?'added':''}" onclick="add('${p.id}')">${cart[p.id]?'✓ В корзине · '+cart[p.id]:'＋ Добавить'}</button></article>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart();render(document.querySelector('.filters .active')?.textContent||"Все")}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();openCart()}
+function updateCart(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartbar').style.display=n?'flex':'none';document.getElementById('count').textContent=n?`${n} ${n===1?'товар':'товаров'}`:''}
+function openCart(){const ids=Object.keys(cart);document.getElementById('cartitems').innerHTML=ids.length?ids.map(id=>{const p=products.find(x=>x.id===id);return `<div class="cartitem"><div class="thumb"><img src="${p.img}" alt=""></div><div><b style="font-size:13px">${p.name}</b><div style="font-size:11px;color:#778179">Количество: ${cart[id]}</div></div><div class="qty"><button onclick="change('${id}',-1)">−</button><b>${cart[id]}</b><button onclick="change('${id}',1)">+</button></div></div>`}).join(''):'<p style="color:#748077">Корзина пока пустая 🌿</p>';document.getElementById('orderform').style.display=ids.length?'block':'none';document.getElementById('summary').innerHTML=ids.map(id=>{const p=products.find(x=>x.id===id);return `• ${p.name} — ${cart[id]} шт.`}).join('<br>');document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function sendOrder(){const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();if(!name||!phone){alert('Пожалуйста, укажи имя и номер телефона 💚');return}const lines=Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);return `• ${p.name} — ${cart[id]} шт.`}).join('\n');const msg=`🌿 НОВЫЙ ЗАКАЗ — PROTEIN STUDIO\n\nИмя: ${name}\nТелефон: ${phone}\n\nЗАКАЗ:\n${lines}\n\nПолучение: ${document.getElementById('delivery').value}\nКомментарий: ${document.getElementById('comment').value.trim()||'—'}`;location.href='https://wa.me/79142609616?text='+encodeURIComponent(msg)}
+function known(type){const f=document.getElementById('flow');if(type==='consultant'){f.style.display='block';f.innerHTML='<div style="background:#e9f4ea;border-radius:17px;padding:15px;line-height:1.5;font-size:13px"><b>Отлично 💚</b><br>Если у вас уже есть свой консультант Herbalife, пожалуйста, обращайтесь к нему по вопросам подбора и заказа продукции.</div>';return}f.style.display='block';f.innerHTML=`<div class="question">Что тебя сейчас больше всего интересует?</div><div class="choices"><div class="choice" onclick="next('⚖️ Хочу немного снизить вес')">⚖️ Хочу немного снизить вес</div><div class="choice" onclick="next('✨ Хочу чувствовать себя легче')">✨ Хочу чувствовать себя легче</div><div class="choice" onclick="next('🥗 Хочу наладить питание')">🥗 Хочу наладить питание</div><div class="choice" onclick="next('⚡ Хочу больше энергии')">⚡ Хочу больше энергии</div><div class="choice" onclick="next('🛍 Хочу подобрать продукты')">🛍 Хочу подобрать продукты</div><div class="choice" onclick="next('🤔 Пока не знаю')">🤔 Пока не знаю</div></div>`}
+function next(goal){const f=document.getElementById('flow');f.innerHTML=`<div class="question">Как тебе удобнее начать?</div><div class="choices"><div class="choice" onclick="finish('${goal}','🏡 Приглашение в клуб')">🏡 Приглашение в Protein Studio<small>Ойунского, 8Г</small></div><div class="choice" onclick="finish('${goal}','📱 Онлайн-консультация')">📱 Онлайн-консультация</div><div class="choice" onclick="location.hash='shop'">🛍 Сразу посмотреть продукты</div></div>`}
+function finish(goal,format){document.getElementById('flow').innerHTML=`<div style="background:#e9f4ea;border-radius:17px;padding:15px;line-height:1.5;font-size:13px"><b>Спасибо 💚</b><br>Ты выбрала: ${goal}<br>${format}<br><br><a class="btn primary" href="https://wa.me/79142609616?text=${encodeURIComponent('Здравствуйте! Я с сайта Protein Studio. '+goal+'. Хочу '+format+'.')}" target="_blank">Связаться с Сахаяной</a></div>`}
+render();updateCart();
+</script>
+</body>
+</html>
